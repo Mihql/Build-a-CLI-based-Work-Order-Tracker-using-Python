@@ -12,7 +12,8 @@ class Main:
 
     def add_work(self):
 
-        self.api.add_work_order("morning", [{"date": date.today().isoformat(), "time": datetime.now().isoformat()}])
+        # self.api.add_work_order("morning", [{"date": date.today().isoformat(), "time": datetime.now().isoformat()}])
+        self.api.delete_work_order(0)
         self.api.save_work_load()
 
 

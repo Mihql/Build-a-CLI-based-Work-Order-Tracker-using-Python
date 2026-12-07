@@ -14,7 +14,7 @@ class Api:
 
     def add_work_order(self, heading, timeline):
         new_order = {
-                    "id": len(self.load) + 1,
+                    "id": max((item.get('id', 0) for item in self.load), default=0) + 1,
                     "heading": heading,
                      "timeline": timeline}
         self.load.append(new_order)
@@ -22,35 +22,8 @@ class Api:
     def enter_work_load(self, prompt_type="str"):
         return self.gpp(prompt_type)
 
-    def update_heading(self):
-        if not self.load:
-            print("No load found")
-            return
-
-        for idx, heading in enumerate(self.load):
-            print(f"{idx} | {heading['heading']} headings!")
-
-        choice = 2
-        index = choice - 1
-
-        if 0 <= index < len(self.load):
-            new_heading = self.gpp("str")
-            self.load[0]["heading"] = new_heading  # Modifies that specific dict
-            self.save_work_load()                      # Overwrites work_load.json
-        else:
-            print("Invalid number.")
-
-    # def delete_heading(self):
-    #     if not self.load:
-    #         print("Error no load found!")
-    #         return
-    #     for idx, heading in enumerate(self.load):
-    #         print(f"Here list {idx} of headings {heading} you want delete, select:")
-
-    #         choice = 2
-    #         # del self.load[choice]['heading']
-    #         self.load[choice].pop('heading', None)
-    #         self.save_work_load()
+    def delete_work_order(self, index):
+        del self.load[index]
     
     def add_work_load(self, prompt_type="str"):
         new_load = self.enter_work_load(prompt_type)
