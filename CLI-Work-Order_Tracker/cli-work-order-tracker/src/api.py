@@ -12,20 +12,14 @@ class Api:
     def enter_work_load(self, prompt_type="str"):
         return self.gpp(prompt_type)
 
-    def add_work_id(self, new):
-        if new:
-            id = 1
-            id = self.load.append({"id": id})
-            print(f"id {id}")
-            self.save_work_load()
+    def add_work_id(self, index, work_id, new):
+            self.load[index]['id'] = work_id
+          
+    def add_work_heading(self, index, heading):
+        self.load[index]['work'] = heading
 
-    def add_work_load_heading(self, new):
-        if new:
-            heading = self.enter_work_load("str")
-            test = self.load.append({"heading": heading})
-            print(f"test {test}")
-            self.save_work_load()
-
+    def add_work_date(self, index, date):
+        self.load[index]['timeline'] = date   
     def update_heading(self):
         if not self.load:
             print("No load found")

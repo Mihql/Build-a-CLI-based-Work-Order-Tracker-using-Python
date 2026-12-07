@@ -1,14 +1,10 @@
 from src.api import Api
+from src.user import User
+from datetime import date, datetime 
 
 class Main:
 
     def __init__(self):
-        api = Api()
-
-        # api.add_work_load_heading(True)
-        # api.save_work_load()
-
-        # api.delete_heading()
-        api.add_work_id(True)
+        user = User()
 
 run = Main()
