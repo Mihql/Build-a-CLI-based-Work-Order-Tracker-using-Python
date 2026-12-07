@@ -5,6 +5,11 @@ from datetime import date, datetime
 class Main:
 
     def __init__(self):
-        user = User()
+        self.user = User()
+        self.api = Api()
+
+        self.user.set_work()
+
+        self.api.save_work_load()
 
 run = Main()

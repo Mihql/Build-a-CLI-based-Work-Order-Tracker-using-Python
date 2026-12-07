@@ -3,7 +3,6 @@ import json
 import os
 class Api:
     def __init__(self, filepath="work_load.json"):
-        prompt_type = "str"
         self.filepath = filepath
         self.load = self.read_work_load()
         self.player = Player()
@@ -12,7 +11,7 @@ class Api:
     def enter_work_load(self, prompt_type="str"):
         return self.gpp(prompt_type)
 
-    def add_work_id(self, index, work_id, new):
+    def add_work_id(self, index, work_id):
             self.load[index]['id'] = work_id
           
     def add_work_heading(self, index, heading):
@@ -20,6 +19,7 @@ class Api:
 
     def add_work_date(self, index, date):
         self.load[index]['timeline'] = date   
+
     def update_heading(self):
         if not self.load:
             print("No load found")
