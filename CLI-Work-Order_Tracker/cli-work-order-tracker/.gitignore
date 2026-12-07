@@ -1,0 +1,14 @@
+# Ignore dependency folders
+node_modules/
+venv/
+
+# Ignore environment and secret files
+.env
+
+# Ignore log and OS files
+*.log
+.DS_Store
+
+*.json
+!package.json
+!tsconfig.json
