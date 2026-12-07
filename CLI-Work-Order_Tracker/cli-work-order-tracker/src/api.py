@@ -1,7 +1,6 @@
 from src.player import Player 
 import json
 import os
-
 class Api:
     def __init__(self, filepath="work_load.json"):
         prompt_type = "str"
@@ -13,11 +12,19 @@ class Api:
     def enter_work_load(self, prompt_type="str"):
         return self.gpp(prompt_type)
 
+    def add_work_id(self, new):
+        if new:
+            id = 1
+            id = self.load.append({"id": id})
+            print(f"id {id}")
+            self.save_work_load()
+
     def add_work_load_heading(self, new):
         if new:
             heading = self.enter_work_load("str")
             test = self.load.append({"heading": heading})
             print(f"test {test}")
+            self.save_work_load()
 
     def update_heading(self):
         if not self.load:
