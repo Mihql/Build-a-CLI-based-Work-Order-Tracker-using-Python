@@ -8,6 +8,6 @@ class Main:
         # api.add_work_load_heading(True)
         # api.save_work_load()
 
-        api.update_heading()
+        api.delete_heading()
 
 run = Main()
