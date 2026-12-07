@@ -40,17 +40,17 @@ class Api:
         else:
             print("Invalid number.")
 
-    def delete_heading(self):
-        if not self.load:
-            print("Error no load found!")
-            return
-        for idx, heading in enumerate(self.load):
-            print(f"Here list {idx} of headings {heading} you want delete, select:")
+    # def delete_heading(self):
+    #     if not self.load:
+    #         print("Error no load found!")
+    #         return
+    #     for idx, heading in enumerate(self.load):
+    #         print(f"Here list {idx} of headings {heading} you want delete, select:")
 
-            choice = 2
-            # del self.load[choice]['heading']
-            self.load[choice].pop('heading', None)
-            self.save_work_load()
+    #         choice = 2
+    #         # del self.load[choice]['heading']
+    #         self.load[choice].pop('heading', None)
+    #         self.save_work_load()
     
     def add_work_load(self, prompt_type="str"):
         new_load = self.enter_work_load(prompt_type)
