@@ -4,6 +4,7 @@ import os
 
 class Api:
     def __init__(self, filepath="work_load.json"):
+        prompt_type = "str"
         self.filepath = filepath
         self.load = self.read_work_load()
         self.player = Player()
@@ -12,6 +13,30 @@ class Api:
     def enter_work_load(self, prompt_type="str"):
         return self.gpp(prompt_type)
 
+    def add_work_load_heading(self, new):
+        if new:
+            heading = self.enter_work_load("str")
+            test = self.load.append({"heading": heading})
+            print(f"test {test}")
+
+    def update_heading(self):
+        if not self.load:
+            print("No load found")
+            return
+
+        for idx, heading in enumerate(self.load):
+            print(f"{idx} | {heading['heading']} headings!")
+
+        choice = 1
+        index = choice - 1
+
+        if 0 <= index < len(self.load):
+            new_heading = self.gpp("str")
+            self.load[0]["heading"] = new_heading  # Modifies that specific dict
+            self.save_work_load()                      # Overwrites work_load.json
+        else:
+            print("Invalid number.")
+    
     def add_work_load(self, prompt_type="str"):
         new_load = self.enter_work_load(prompt_type)
         if new_load is not None:

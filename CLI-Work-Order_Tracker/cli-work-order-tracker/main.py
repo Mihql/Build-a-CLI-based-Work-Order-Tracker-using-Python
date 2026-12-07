@@ -4,13 +4,10 @@ class Main:
 
     def __init__(self):
         api = Api()
-        load = []
-        type_ = []
 
-        api.add_work_load("str")
-        api.save_work_load()
-        api.read_work_load()
-        api.print_work_load()
+        # api.add_work_load_heading(True)
+        # api.save_work_load()
 
+        api.update_heading()
 
 run = Main()
