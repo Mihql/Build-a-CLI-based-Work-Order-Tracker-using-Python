@@ -8,17 +8,19 @@ class Api:
         self.player = Player()
         self.gpp = self.player.get_player_prompt
 
+    def _ensure_index(self, index):
+        while len(self.load) <= index:
+            self.load.append({})
+
+    def add_work_order(self, heading, timeline):
+        new_order = {
+                    "id": len(self.load) + 1,
+                    "heading": heading,
+                     "timeline": timeline}
+        self.load.append(new_order)
+
     def enter_work_load(self, prompt_type="str"):
         return self.gpp(prompt_type)
-
-    def add_work_id(self, index, work_id):
-            self.load[index]['id'] = work_id
-          
-    def add_work_heading(self, index, heading):
-        self.load[index]['work'] = heading
-
-    def add_work_date(self, index, date):
-        self.load[index]['timeline'] = date   
 
     def update_heading(self):
         if not self.load:

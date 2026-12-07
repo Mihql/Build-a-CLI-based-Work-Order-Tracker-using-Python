@@ -8,8 +8,14 @@ class Main:
         self.user = User()
         self.api = Api()
 
-        self.user.set_work()
+        # self.user.set_work()
 
+    def add_work(self):
+
+        self.api.add_work_order("morning", [{"date": date.today().isoformat(), "time": datetime.now().isoformat()}])
         self.api.save_work_load()
 
+
 run = Main()
+
+run.add_work()
